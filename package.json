@@ -1,0 +1,17 @@
+{
+  "name": "points-router",
+  "version": "0.1.0",
+  "description": "Credit-card points transfer graph and award funding solver, with a CLI and a local MCP server",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "points-router": "bin/points-router.js"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "mcp": "node src/mcp-server.js"
+  }
+}

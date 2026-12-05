@@ -1,0 +1,5 @@
+node_modules/
+.env
+wallet.yaml
+*.wallet.yaml
+!examples/wallet.example.yaml
