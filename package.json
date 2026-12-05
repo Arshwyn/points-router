@@ -11,7 +11,7 @@
     "points-router": "bin/points-router.js"
   },
   "scripts": {
-    "test": "node --test \"test/**/*.test.js\"",
+    "test": "node --test test/",
     "mcp": "node src/mcp-server.js"
   },
   "dependencies": {
