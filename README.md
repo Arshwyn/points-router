@@ -57,7 +57,7 @@ You can also run `node bin/points-router.js ...`, or `npm link` to put `points-r
 | Option | Meaning |
 |---|---|
 | `--program <id>` | target program (`solve`) |
-| `--points <n>` | award cost in program points (`solve`) |
+| `--points <n>` | award cost in program points (`solve`; a whole number up to 9,007,199,254,740,991) |
 | `--fees <amount>` | cash fees, shown alongside each option (`solve`) |
 | `--date YYYY-MM-DD` | evaluate bonuses and data age as of this date (default today) |
 | `--include-unverified` | also use partners marked `verified: false` that have a ratio |
