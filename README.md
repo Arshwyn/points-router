@@ -134,6 +134,8 @@ partners:              # one edge per currency -> program
 
 Ids are lowercase `[a-z0-9_]` and unique across currencies and programs, since the wallet uses both. A `verified: false` edge may have no ratio. Such an edge is recorded so you know the partnership exists, but it is never used, even with `--include-unverified`.
 
+`--include-unverified` only changes results when the data has `verified: false` edges that have a ratio. The committed data has no unverified edges at present, so the flag currently has no effect.
+
 American AAdvantage and Delta SkyMiles are included as programs you can hold balances in. They get an inbound edge only where an issuer page confirms one.
 
 ## Data verification
