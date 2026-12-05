@@ -1,0 +1,350 @@
+# Transfer graph: bank currencies -> loyalty programs (one hop).
+# Every entry comes from the issuer's own public page named in source_url,
+# checked on verified_on. Values a page does not state are left out, never
+# guessed. See "Data verification" in README.md before editing.
+schema_version: 1
+
+currencies:
+  - id: amex_mr
+    name: American Express Membership Rewards
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: The source page caps one transfer at 999,000 points (not modelled) and states no fixed minimum or increment.
+  - id: capital_one_miles
+    name: Capital One miles
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+    min_transfer: 1000
+
+programs:
+  - { id: aa_aadvantage, name: "American Airlines AAdvantage", kind: airline }
+  - { id: accor_live_limitless, name: "Accor Live Limitless", kind: hotel }
+  - { id: aer_lingus_aerclub, name: "Aer Lingus AerClub", kind: airline }
+  - { id: aeromexico_rewards, name: "Aeromexico Rewards", kind: airline }
+  - { id: air_canada_aeroplan, name: "Air Canada Aeroplan", kind: airline }
+  - { id: ana_mileage_club, name: "ANA Mileage Club", kind: airline }
+  - { id: avianca_lifemiles, name: "Avianca LifeMiles", kind: airline }
+  - { id: british_airways_club, name: "British Airways Club", kind: airline }
+  - { id: cathay_asia_miles, name: "Cathay Pacific Asia Miles", kind: airline }
+  - { id: choice_privileges, name: "Choice Privileges", kind: hotel }
+  - { id: copa, name: "Copa", kind: airline }
+  - { id: delta_skymiles, name: "Delta SkyMiles", kind: airline }
+  - { id: emirates_skywards, name: "Emirates Skywards", kind: airline }
+  - { id: etihad_guest, name: "Etihad Guest", kind: airline }
+  - { id: eva_air, name: "EVA Air", kind: airline }
+  - { id: finnair_plus, name: "Finnair Plus", kind: airline }
+  - { id: flying_blue, name: "Air France/KLM Flying Blue", kind: airline }
+  - { id: hilton_honors, name: "Hilton Honors", kind: hotel }
+  - { id: i_prefer, name: "I Prefer Hotel Rewards", kind: hotel }
+  - { id: iberia_plus, name: "Iberia Plus", kind: airline }
+  - { id: jal_mileage_bank, name: "Japan Airlines Mileage Bank", kind: airline }
+  - { id: jetblue_trueblue, name: "JetBlue TrueBlue", kind: airline }
+  - { id: marriott_bonvoy, name: "Marriott Bonvoy", kind: hotel }
+  - { id: qantas_frequent_flyer, name: "Qantas Frequent Flyer", kind: airline }
+  - { id: qatar_privilege_club, name: "Qatar Airways Privilege Club", kind: airline }
+  - { id: singapore_krisflyer, name: "Singapore Airlines KrisFlyer", kind: airline }
+  - { id: tap_miles_and_go, name: "TAP Miles&Go", kind: airline }
+  - { id: turkish_miles_and_smiles, name: "Turkish Airlines Miles&Smiles", kind: airline }
+  - { id: virgin_atlantic_flying_club, name: "Virgin Atlantic Flying Club", kind: airline }
+  - { id: virgin_red, name: "Virgin Red", kind: airline }
+  - { id: wyndham_rewards, name: "Wyndham Rewards", kind: hotel }
+
+partners:
+  # American Express Membership Rewards (US)
+  - from: amex_mr
+    to: choice_privileges
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+  - from: amex_mr
+    to: delta_skymiles
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "The issuer charges a small fee on transfers to domestic airlines to offset a U.S. excise tax; the amount is not on the source page and is not modelled."
+  - from: amex_mr
+    to: hilton_honors
+    ratio: { from: 1, to: 2 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+  - from: amex_mr
+    to: marriott_bonvoy
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+  - from: amex_mr
+    to: aer_lingus_aerclub
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: aeromexico_rewards
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: air_canada_aeroplan
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: ana_mileage_club
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: avianca_lifemiles
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: british_airways_club
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: cathay_asia_miles
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: emirates_skywards
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: flying_blue
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: iberia_plus
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: jetblue_trueblue
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio. The issuer charges a small fee on transfers to domestic airlines to offset a U.S. excise tax; the amount is not on the source page and is not modelled."
+  - from: amex_mr
+    to: qantas_frequent_flyer
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: qatar_privilege_club
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: singapore_krisflyer
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+  - from: amex_mr
+    to: virgin_atlantic_flying_club
+    transfer_time: null
+    verified: false
+    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    verified_on: "2026-12-05"
+    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
+
+  # Capital One miles
+  - from: capital_one_miles
+    to: accor_live_limitless
+    ratio: { from: 2, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: aeromexico_rewards
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: air_canada_aeroplan
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: avianca_lifemiles
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: british_airways_club
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: cathay_asia_miles
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: choice_privileges
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: copa
+    ratio: { from: 4, to: 3 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: emirates_skywards
+    ratio: { from: 4, to: 3 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: etihad_guest
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: eva_air
+    ratio: { from: 4, to: 3 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: finnair_plus
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: flying_blue
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: i_prefer
+    ratio: { from: 1, to: 2 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: jal_mileage_bank
+    ratio: { from: 4, to: 3 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: jetblue_trueblue
+    ratio: { from: 5, to: 3 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: qantas_frequent_flyer
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: qatar_privilege_club
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: singapore_krisflyer
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: tap_miles_and_go
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: turkish_miles_and_smiles
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: virgin_red
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
+  - from: capital_one_miles
+    to: wyndham_rewards
+    ratio: { from: 1, to: 1 }
+    transfer_time: null
+    verified: true
+    source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
+    verified_on: "2026-12-05"
