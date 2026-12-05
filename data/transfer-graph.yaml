@@ -9,7 +9,7 @@ currencies:
     name: American Express Membership Rewards
     source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
     verified_on: "2026-12-05"
-    notes: The source page caps one transfer at 999,000 points (not modelled) and states no fixed minimum or increment.
+    notes: "The source page caps one transfer at 999,000 points (not modelled) and says at least 1,000 points is often the minimum, with exceptions; no fixed minimum or increment is stated, so none is recorded."
   - id: capital_one_miles
     name: Capital One miles
     source_url: https://www.capitalone.com/learn-grow/money-management/venture-miles-transfer-partnerships/
