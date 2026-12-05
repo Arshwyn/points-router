@@ -39,6 +39,7 @@ programs:
   - { id: iberia_plus, name: "Iberia Plus", kind: airline }
   - { id: jal_mileage_bank, name: "Japan Airlines Mileage Bank", kind: airline }
   - { id: jetblue_trueblue, name: "JetBlue TrueBlue", kind: airline }
+  - { id: leading_hotels_leaders_club, name: "The Leading Hotels of the World Leaders Club", kind: hotel }
   - { id: marriott_bonvoy, name: "Marriott Bonvoy", kind: hotel }
   - { id: qantas_frequent_flyer, name: "Qantas Frequent Flyer", kind: airline }
   - { id: qatar_privilege_club, name: "Qatar Airways Privilege Club", kind: airline }
@@ -180,6 +181,15 @@ partners:
     source_url: https://global.americanexpress.com/rewards/transfer
     verified_on: "2026-12-05"
     notes: "The issuer charges a small fee on transfers to domestic airlines to offset a U.S. excise tax; the amount is not on the source page and is not modelled."
+  - from: amex_mr
+    to: leading_hotels_leaders_club
+    ratio: { from: 4, to: 1 }
+    transfer_time: 72 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
   - from: amex_mr
     to: marriott_bonvoy
     ratio: { from: 1, to: 1 }
