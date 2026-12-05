@@ -73,13 +73,13 @@ Example, using the placeholder balances in `examples/wallet.example.yaml`:
 ```
 Fund 62,000 delta_skymiles (Delta SkyMiles) + 5.60 cash fees, as of 2026-12-05
 
-#1  62,000 points debited, 2 sources, transfer time: unknown
+#1  62,000 points debited, 2 sources, transfer time: 48 hours (estimated)
     existing delta_skymiles balance: use 10,000
-    amex_mr -> delta_skymiles: debit 52,000, receive 52,000 (ratio 1:1; time unknown)
+    amex_mr -> delta_skymiles: debit 52,000, receive 52,000 (ratio 1:1; time 48 hours (estimated))
     after: aa_aadvantage 20,000; amex_mr 48,000; capital_one_miles 50,000; delta_skymiles 0
 
-#2  62,000 points debited, 1 source, transfer time: unknown
-    amex_mr -> delta_skymiles: debit 62,000, receive 62,000 (ratio 1:1; time unknown)
+#2  62,000 points debited, 1 source, transfer time: 48 hours (estimated)
+    amex_mr -> delta_skymiles: debit 62,000, receive 62,000 (ratio 1:1; time 48 hours (estimated))
     after: aa_aadvantage 20,000; amex_mr 38,000; capital_one_miles 50,000; delta_skymiles 10,000
 ```
 
@@ -138,7 +138,7 @@ American AAdvantage and Delta SkyMiles are included as programs you can hold bal
 
 ## Data verification
 
-All data comes from the card issuer's own public pages. Third-party sites, blogs and memory are never used as sources.
+All data comes from authoritative pages: the card issuer's own public pages (including its transfer page), or the receiving program's official page when it states the transfer ratio for that issuer's currency in the same market. Third-party sites, blogs and memory are never used as sources.
 
 1. Open the issuer's page and find the partner. Record only what the page states: the ratio, the transfer time, and any minimum or increment.
 2. If the page states the ratio for that partner, set `verified: true`, set `source_url` to that page and set `verified_on` to today.
@@ -146,7 +146,7 @@ All data comes from the card issuer's own public pages. Third-party sites, blogs
 4. Add a transfer bonus only when the issuer publishes it with an end date. Give it its own `source_url` and `verified_on`. An expired bonus does no harm, since it is ignored after `ends`, but delete it when you next edit the entry.
 5. Run `npx points-router validate`. It fails on structural problems: unknown or duplicate ids, ratio parts that aren't positive whole numbers, bad or future dates, a verified entry without an `https://` source, a bonus multiplier below 1, or a bonus that ends before it starts. It warns, without failing, on entries verified more than 90 days ago. Re-check those against the issuer page and update `verified_on`.
 
-The committed data was verified against the issuers' US pages on the date in each entry. Where a page lists a partner without its own ratio, the entry is marked unverified. No transfer bonuses are recorded, because the source pages list none.
+The committed data was verified against the issuers' US pages on the date in each entry. Amex ratios, minimums, increments and estimated transfer times come from the Membership Rewards transfer page, which shows them for each partner. No transfer bonuses are recorded, because the source pages list none. To see the current counts, run `grep -c 'verified: true' data/transfer-graph.yaml` (and the same for `false`).
 
 ## Solver rules
 
