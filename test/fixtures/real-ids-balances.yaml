@@ -1,0 +1,5 @@
+# Test fixture only: invented balances keyed by ids from data/transfer-graph.yaml.
+balances:
+  amex_mr: 60000
+  capital_one_miles: 20000
+  delta_skymiles: 3000
