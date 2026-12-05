@@ -64,6 +64,8 @@ You can also run `node bin/points-router.js ...`, or `npm link` to put `points-r
 | `--wallet <path>` | wallet file (see the path order above) |
 | `--json` | print JSON, in the same shape the MCP tools return |
 
+Each command accepts only its own options: `validate` takes `--date` and `--json`; `reachable` takes `--date`, `--include-unverified`, `--wallet` and `--json`. Any other option is a usage error.
+
 Exit codes: `0` ok (including "cannot be funded", which prints the shortfall), `1` data or input error (bad wallet, unknown program, invalid graph), `2` usage error.
 
 Example, using the placeholder balances in `examples/wallet.example.yaml`:

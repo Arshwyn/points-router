@@ -32,17 +32,32 @@ const OPTIONS = {
   help: { type: 'boolean', short: 'h', default: false },
 };
 
+const COMMON = ['date', 'json', 'help'];
+const ALLOWED = {
+  solve: new Set([...COMMON, 'program', 'points', 'fees', 'include-unverified', 'wallet']),
+  reachable: new Set([...COMMON, 'include-unverified', 'wallet']),
+  validate: new Set(COMMON),
+};
+
 class UsageError extends Error {}
 
 function parse(argv) {
   let parsed;
   try {
-    parsed = parseArgs({ args: argv, options: OPTIONS, allowPositionals: true, strict: true });
+    parsed = parseArgs({ args: argv, options: OPTIONS, allowPositionals: true, strict: true, tokens: true });
   } catch (err) {
     throw new UsageError(err.message);
   }
-  const { values, positionals } = parsed;
+  const { values, positionals, tokens } = parsed;
   if (positionals.length > 1) throw new UsageError(`unexpected argument: ${positionals[1]}`);
+  const allowed = ALLOWED[positionals[0]];
+  if (allowed) {
+    for (const t of tokens) {
+      if (t.kind === 'option' && !allowed.has(t.name)) {
+        throw new UsageError(`${t.rawName} does not apply to ${positionals[0]}`);
+      }
+    }
+  }
   if (values.date !== undefined && !isIsoDate(values.date)) throw new UsageError('--date must be YYYY-MM-DD');
   return { command: positionals[0], values };
 }

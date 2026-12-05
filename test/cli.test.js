@@ -76,3 +76,18 @@ test('points and fees beyond the safe integer range are usage errors', () => {
   const ok = cli(['solve', '--program', 'delta_skymiles', '--points', String(Number.MAX_SAFE_INTEGER), '--wallet', wallet, '--date', '2026-12-05']);
   assert.equal(ok.code, EXIT_OK);
 });
+
+test('options that do not apply to the command are usage errors', () => {
+  for (const extra of [['--program', 'delta_skymiles'], ['--points', '5'], ['--wallet', wallet], ['--include-unverified'], ['--fees', '1']]) {
+    const r = cli(['validate', ...extra]);
+    assert.equal(r.code, EXIT_USAGE, extra[0]);
+    assert.match(r.err, new RegExp(`${extra[0]} does not apply to validate`));
+  }
+  for (const extra of [['--program', 'delta_skymiles'], ['--points', '5'], ['--fees', '1']]) {
+    const r = cli(['reachable', '--wallet', wallet, ...extra]);
+    assert.equal(r.code, EXIT_USAGE, extra[0]);
+    assert.match(r.err, new RegExp(`${extra[0]} does not apply to reachable`));
+  }
+  assert.equal(cli(['validate', '--json', '--date', '2026-12-05']).code, EXIT_OK);
+  assert.equal(cli(['validate', '--help']).code, EXIT_OK);
+});
