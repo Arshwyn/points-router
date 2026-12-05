@@ -1,0 +1,6 @@
+# Test fixture only: invented balances.
+balances:
+  bank_a: 30000
+  bank_b: 40000
+  bank_c: 50000
+  air_x: 5000
