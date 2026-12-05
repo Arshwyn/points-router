@@ -50,141 +50,181 @@ programs:
   - { id: wyndham_rewards, name: "Wyndham Rewards", kind: hotel }
 
 partners:
-  # American Express Membership Rewards (US)
+  # American Express Membership Rewards (US). Source: the issuer's transfer page;
+  # transfer_time is the estimated time that page shows.
+  - from: amex_mr
+    to: aer_lingus_aerclub
+    ratio: { from: 1, to: 1 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
+  - from: amex_mr
+    to: aeromexico_rewards
+    ratio: { from: 5, to: 8 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
+  - from: amex_mr
+    to: air_canada_aeroplan
+    ratio: { from: 1, to: 1 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
+  - from: amex_mr
+    to: ana_mileage_club
+    ratio: { from: 1, to: 1 }
+    transfer_time: 4 days (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
+  - from: amex_mr
+    to: avianca_lifemiles
+    ratio: { from: 1, to: 1 }
+    transfer_time: 72 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
+  - from: amex_mr
+    to: british_airways_club
+    ratio: { from: 1, to: 1 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
+  - from: amex_mr
+    to: cathay_asia_miles
+    ratio: { from: 5, to: 4 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
   - from: amex_mr
     to: choice_privileges
     ratio: { from: 1, to: 1 }
-    transfer_time: null
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
     verified: true
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    source_url: https://global.americanexpress.com/rewards/transfer
     verified_on: "2026-12-05"
   - from: amex_mr
     to: delta_skymiles
     ratio: { from: 1, to: 1 }
-    transfer_time: null
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
     verified: true
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    source_url: https://global.americanexpress.com/rewards/transfer
     verified_on: "2026-12-05"
     notes: "The issuer charges a small fee on transfers to domestic airlines to offset a U.S. excise tax; the amount is not on the source page and is not modelled."
   - from: amex_mr
+    to: emirates_skywards
+    ratio: { from: 5, to: 4 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
+  - from: amex_mr
+    to: flying_blue
+    ratio: { from: 1, to: 1 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
+  - from: amex_mr
     to: hilton_honors
     ratio: { from: 1, to: 2 }
-    transfer_time: null
+    transfer_time: 24 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
     verified: true
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    source_url: https://global.americanexpress.com/rewards/transfer
     verified_on: "2026-12-05"
+  - from: amex_mr
+    to: iberia_plus
+    ratio: { from: 1, to: 1 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
+  - from: amex_mr
+    to: jetblue_trueblue
+    ratio: { from: 5, to: 4 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 250
+    increment: 250
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
+    verified_on: "2026-12-05"
+    notes: "The issuer charges a small fee on transfers to domestic airlines to offset a U.S. excise tax; the amount is not on the source page and is not modelled."
   - from: amex_mr
     to: marriott_bonvoy
     ratio: { from: 1, to: 1 }
-    transfer_time: null
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
     verified: true
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    source_url: https://global.americanexpress.com/rewards/transfer
     verified_on: "2026-12-05"
-  - from: amex_mr
-    to: aer_lingus_aerclub
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
-    verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
-  - from: amex_mr
-    to: aeromexico_rewards
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
-    verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
-  - from: amex_mr
-    to: air_canada_aeroplan
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
-    verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
-  - from: amex_mr
-    to: ana_mileage_club
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
-    verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
-  - from: amex_mr
-    to: avianca_lifemiles
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
-    verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
-  - from: amex_mr
-    to: british_airways_club
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
-    verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
-  - from: amex_mr
-    to: cathay_asia_miles
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
-    verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
-  - from: amex_mr
-    to: emirates_skywards
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
-    verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
-  - from: amex_mr
-    to: flying_blue
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
-    verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
-  - from: amex_mr
-    to: iberia_plus
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
-    verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
-  - from: amex_mr
-    to: jetblue_trueblue
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
-    verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio. The issuer charges a small fee on transfers to domestic airlines to offset a U.S. excise tax; the amount is not on the source page and is not modelled."
   - from: amex_mr
     to: qantas_frequent_flyer
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    ratio: { from: 1, to: 1 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 500
+    increment: 500
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
     verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
   - from: amex_mr
     to: qatar_privilege_club
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    ratio: { from: 1, to: 1 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
     verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
   - from: amex_mr
     to: singapore_krisflyer
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    ratio: { from: 1, to: 1 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
     verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
   - from: amex_mr
     to: virgin_atlantic_flying_club
-    transfer_time: null
-    verified: false
-    source_url: https://www.americanexpress.com/en-us/credit-cards/credit-intel/amex-transfer-partners/
+    ratio: { from: 1, to: 1 }
+    transfer_time: 48 hours (estimated)
+    min_transfer: 1000
+    increment: 1000
+    verified: true
+    source_url: https://global.americanexpress.com/rewards/transfer
     verified_on: "2026-12-05"
-    notes: "Listed as a partner on the source page, but the page does not state this partner's ratio."
 
   # Capital One miles
   - from: capital_one_miles
