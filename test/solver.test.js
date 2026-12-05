@@ -141,3 +141,27 @@ test('topping up the program balance is listed even when one transfer alone cove
   assert.equal(r.options[0].total_debited, r.options[1].total_debited);
   assert.deepEqual(r.options[1].leftover, { bank_a: 10000, air_x: 5000 });
 });
+
+test('a balance top-up uses the balance first even when the transfer rate beats 1:1', () => {
+  const cases = [
+    // 1:2 edge (bank_a -> hotel_z, increment 1000)
+    { balances: { hotel_z: 1000, bank_a: 100000 }, program: 'hotel_z', points: 10000, asOf: NO_BONUS, transfer: [5000, 10000] },
+    // 1:1 edge with an active 1.3x bonus
+    { balances: { air_x: 1000, bank_a: 100000 }, program: 'air_x', points: 13000, asOf: '2026-01-20', transfer: [10000, 13000] },
+  ];
+  for (const c of cases) {
+    const r = solve({ graph, balances: c.balances, program: c.program, points: c.points, asOf: c.asOf });
+    for (const o of r.options) {
+      for (const l of o.legs) assert.ok(l.debit > 0, `${c.program}: no zero-debit legs`);
+    }
+    const topUp = r.options.find((o) => o.legs.length === 2);
+    assert.ok(topUp, `${c.program}: top-up option listed`);
+    assert.deepEqual(
+      topUp.legs.map((l) => [l.source, l.debit, l.received]),
+      [[c.program, 1000, 1000], ['bank_a', ...c.transfer]],
+      c.program,
+    );
+    assert.equal(topUp.overshoot, 1000, c.program);
+    assert.equal(topUp.leftover.bank_a, 100000 - c.transfer[0], c.program);
+  }
+});
