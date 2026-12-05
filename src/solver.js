@@ -56,8 +56,10 @@ function fundingSources({ graph, balances, programId, asOf, includeUnverified })
   return sources;
 }
 
-// Best effective rate first; ties broken by id so output is deterministic.
-const byRate = (a, b) => b.rate - a.rate || a.id.localeCompare(b.id);
+// Best effective rate first; on a tie, points already in the program go first
+// (they can only be used there), then by id so output is deterministic.
+const byRate = (a, b) =>
+  b.rate - a.rate || (a.kind === BALANCE ? -1 : 0) + (b.kind === BALANCE ? 1 : 0) || a.id.localeCompare(b.id);
 
 function allocate(set, points) {
   const ordered = [...set].sort(byRate);

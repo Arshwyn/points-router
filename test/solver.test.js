@@ -127,3 +127,9 @@ test('reachable applies bonuses and treats a balance below the minimum as 0', ()
   assert.equal(airX.max_points, 10);
   assert.equal(airX.sources.find((s) => s.source === 'bank_a').note, 'balance below the transfer minimum');
 });
+
+test('on a rate tie the program balance is used before transferring', () => {
+  const r = solve({ graph, balances: { bank_a: 6000, air_x: 5000 }, program: 'air_x', points: 10000, asOf: NO_BONUS });
+  assert.deepEqual(r.options[0].legs.map((l) => [l.source, l.debit]), [['air_x', 5000], ['bank_a', 5000]]);
+  assert.deepEqual(r.options[0].leftover, { bank_a: 1000, air_x: 0 });
+});
