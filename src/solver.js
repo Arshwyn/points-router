@@ -104,10 +104,16 @@ function describeLeg({ source, debit, received }, program) {
   };
 }
 
-function* subsets(items) {
-  const n = items.length;
-  for (let mask = 1; mask < 1 << n; mask++) {
-    yield items.filter((_, i) => mask & (1 << i));
+// Every set of transfer sources (including none), each with and without the
+// program's own balance when there is one.
+function* candidateSets(sources) {
+  const balance = sources.find((s) => s.kind === BALANCE);
+  const transfers = sources.filter((s) => s.kind !== BALANCE);
+  const n = transfers.length;
+  for (let mask = 0; mask < 1 << n; mask++) {
+    const picked = transfers.filter((_, i) => mask & (1 << i));
+    if (picked.length) yield picked;
+    if (balance) yield [balance, ...picked];
   }
 }
 
@@ -121,13 +127,16 @@ export function solve({ graph, balances, program: programId, points, fees = null
   }
 
   const sources = fundingSources({ graph, balances, programId, asOf, includeUnverified }).filter((s) => s.maxReceived > 0);
-  if (sources.length > MAX_SOURCES) throw new DataError(`more than ${MAX_SOURCES} funding sources; not supported`);
+  if (sources.filter((s) => s.kind !== BALANCE).length > MAX_SOURCES) {
+    throw new DataError(`more than ${MAX_SOURCES} transfer sources; not supported`);
+  }
 
   const options = [];
-  for (const set of subsets(sources)) {
+  for (const set of candidateSets(sources)) {
     if (!covers(set, points)) continue;
-    // Minimal set: dropping any one member must make it unable to cover the cost.
-    if (set.length > 1 && set.some((s) => covers(set.filter((o) => o !== s), points))) continue;
+    // Minimal set: dropping any one transfer must leave it short. The program's own
+    // balance is never treated as redundant, so "top up the balance" is always listed.
+    if (set.some((s) => s.kind !== BALANCE && covers(set.filter((o) => o !== s), points))) continue;
 
     const legs = allocate(set, points).map((a) => describeLeg(a, program));
     const totalReceived = legs.reduce((sum, l) => sum + l.received, 0);
@@ -145,6 +154,7 @@ export function solve({ graph, balances, program: programId, points, fees = null
       leftover: after,
       transfer_time: time.label,
       _timeRank: time.rank,
+      _transferDebit: legs.filter((l) => l.type === TRANSFER).reduce((sum, l) => sum + l.debit, 0),
       cash_fees: fees,
     });
   }
@@ -153,11 +163,15 @@ export function solve({ graph, balances, program: programId, points, fees = null
   options.sort(
     (a, b) =>
       a.total_debited - b.total_debited ||
+      a._transferDebit - b._transferDebit ||
       a.legs.length - b.legs.length ||
       a._timeRank - b._timeRank ||
       key(a).localeCompare(key(b)),
   );
-  for (const o of options) delete o._timeRank;
+  for (const o of options) {
+    delete o._timeRank;
+    delete o._transferDebit;
+  }
 
   let shortfall = null;
   if (options.length === 0) {

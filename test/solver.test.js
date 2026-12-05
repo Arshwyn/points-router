@@ -133,3 +133,11 @@ test('on a rate tie the program balance is used before transferring', () => {
   assert.deepEqual(r.options[0].legs.map((l) => [l.source, l.debit]), [['air_x', 5000], ['bank_a', 5000]]);
   assert.deepEqual(r.options[0].leftover, { bank_a: 1000, air_x: 0 });
 });
+
+test('topping up the program balance is listed even when one transfer alone covers it', () => {
+  const r = solve({ graph, balances: { bank_a: 30000, air_x: 5000 }, program: 'air_x', points: 20000, asOf: NO_BONUS });
+  assert.deepEqual(r.options.map(sources), [['air_x', 'bank_a'], ['bank_a']]);
+  assert.deepEqual(r.options[0].legs.map((l) => l.debit), [5000, 15000]);
+  assert.equal(r.options[0].total_debited, r.options[1].total_debited);
+  assert.deepEqual(r.options[1].leftover, { bank_a: 10000, air_x: 5000 });
+});
