@@ -56,21 +56,26 @@ function fundingSources({ graph, balances, programId, asOf, includeUnverified })
   return sources;
 }
 
-// Best effective rate first; on a tie, points already in the program go first
-// (they can only be used there), then by id so output is deterministic.
-const byRate = (a, b) =>
-  b.rate - a.rate || (a.kind === BALANCE ? -1 : 0) + (b.kind === BALANCE ? 1 : 0) || a.id.localeCompare(b.id);
+// Best effective rate first, ties broken by id so output is deterministic.
+const byRate = (a, b) => b.rate - a.rate || a.id.localeCompare(b.id);
 
+// The program's own balance goes first whenever it is in the set (it can only be
+// spent there), then transfers by best rate. No leg takes more than is still
+// needed, and a leg that would debit nothing is dropped.
 function allocate(set, points) {
-  const ordered = [...set].sort(byRate);
+  const balance = set.filter((s) => s.kind === BALANCE);
+  const ordered = [...balance, ...set.filter((s) => s.kind !== BALANCE).sort(byRate)];
   let remaining = points;
-  return ordered.map((s, i) => {
-    const last = i === ordered.length - 1;
-    const debit = last ? s.debitFor(remaining) : s.maxDebit;
+  const legs = [];
+  for (const s of ordered) {
+    if (remaining <= 0) break;
+    const debit = Math.min(s.maxDebit, s.debitFor(remaining));
+    if (debit <= 0) continue;
     const received = s.received(debit);
     remaining -= received;
-    return { source: s, debit, received };
-  });
+    legs.push({ source: s, debit, received });
+  }
+  return legs;
 }
 
 const TIME_RANK = { none: 0, instant: 1, known: 2, unknown: 3 };
@@ -138,7 +143,10 @@ export function solve({ graph, balances, program: programId, points, fees = null
     // balance is never treated as redundant, so "top up the balance" is always listed.
     if (set.some((s) => s.kind !== BALANCE && covers(set.filter((o) => o !== s), points))) continue;
 
-    const legs = allocate(set, points).map((a) => describeLeg(a, program));
+    const allocation = allocate(set, points);
+    // A source that ended up unused means the smaller set is listed on its own.
+    if (allocation.length !== set.length) continue;
+    const legs = allocation.map((a) => describeLeg(a, program));
     const totalReceived = legs.reduce((sum, l) => sum + l.received, 0);
     const totalDebited = legs.reduce((sum, l) => sum + l.debit, 0);
     const transferred = legs.filter((l) => l.type === TRANSFER).reduce((sum, l) => sum + l.received, 0);
