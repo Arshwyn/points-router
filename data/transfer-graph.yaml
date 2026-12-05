@@ -36,7 +36,7 @@ programs:
   - { id: flying_blue, name: "Air France/KLM Flying Blue", kind: airline }
   - { id: hilton_honors, name: "Hilton Honors", kind: hotel }
   - { id: i_prefer, name: "I Prefer Hotel Rewards", kind: hotel }
-  - { id: iberia_plus, name: "Iberia Plus", kind: airline }
+  - { id: iberia_plus, name: "Iberia Club", kind: airline }
   - { id: jal_mileage_bank, name: "Japan Airlines Mileage Bank", kind: airline }
   - { id: jetblue_trueblue, name: "JetBlue TrueBlue", kind: airline }
   - { id: leading_hotels_leaders_club, name: "The Leading Hotels of the World Leaders Club", kind: hotel }
