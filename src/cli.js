@@ -50,12 +50,14 @@ function parse(argv) {
 function wholeNumber(raw, flag) {
   if (raw === undefined) throw new UsageError(`${flag} is required`);
   if (!/^\d+$/.test(raw) || Number(raw) <= 0) throw new UsageError(`${flag} must be a whole number > 0`);
+  if (!Number.isSafeInteger(Number(raw))) throw new UsageError(`${flag} must be at most ${Number.MAX_SAFE_INTEGER}`);
   return Number(raw);
 }
 
 function amount(raw) {
   if (raw === undefined) return null;
   if (!/^\d+(\.\d+)?$/.test(raw)) throw new UsageError('--fees must be a number >= 0');
+  if (Number(raw) > Number.MAX_SAFE_INTEGER) throw new UsageError(`--fees must be at most ${Number.MAX_SAFE_INTEGER}`);
   return Number(raw);
 }
 

@@ -64,3 +64,15 @@ test('validate checks the committed data', () => {
   assert.equal(r.code, EXIT_OK);
   assert.match(r.out, /transfer-graph\.yaml: ok/);
 });
+
+test('points and fees beyond the safe integer range are usage errors', () => {
+  const big = String(Number.MAX_SAFE_INTEGER + 2);
+  const points = cli(['solve', '--program', 'delta_skymiles', '--points', big, '--wallet', wallet]);
+  assert.equal(points.code, EXIT_USAGE);
+  assert.match(points.err, /--points must be at most 9007199254740991/);
+  const fees = cli(['solve', '--program', 'delta_skymiles', '--points', '1', '--fees', `${big}.5`, '--wallet', wallet]);
+  assert.equal(fees.code, EXIT_USAGE);
+  assert.match(fees.err, /--fees must be at most 9007199254740991/);
+  const ok = cli(['solve', '--program', 'delta_skymiles', '--points', String(Number.MAX_SAFE_INTEGER), '--wallet', wallet, '--date', '2026-12-05']);
+  assert.equal(ok.code, EXIT_OK);
+});
